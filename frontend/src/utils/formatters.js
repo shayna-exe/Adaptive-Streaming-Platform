@@ -12,10 +12,10 @@ export const formatTime = (isoString) => {
 
 export const getQualityColor = (quality) => {
   switch (quality) {
-    case '1080p': return 'text-purple-500 border-purple-500 bg-purple-500/10';
-    case '720p': return 'text-blue-500 border-blue-500 bg-blue-500/10';
-    case '480p': return 'text-green-500 border-green-500 bg-green-500/10';
-    case '360p': return 'text-yellow-500 border-yellow-500 bg-yellow-500/10';
+    case '1080p': return 'text-green-300 border-green-300 bg-green-300/10';
+    case '720p': return 'text-green-500 border-green-500 bg-green-500/10';
+    case '480p': return 'text-brass-400 border-brass-400 bg-brass-400/10';
+    case '360p': return 'text-red-400 border-red-400 bg-red-400/10';
     default: return 'text-gray-500 border-gray-500 bg-gray-500/10';
   }
 };
@@ -50,3 +50,6 @@ export const getQualityScore = (quality) => {
     default: return 0;
   }
 };
+
+// Backend messages use long dashes; show them as plain colons.
+export const plainText = (s) => String(s ?? '').replace(/\s*[\u2014\u2013]\s*/g, ': ');

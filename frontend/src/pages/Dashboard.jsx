@@ -18,9 +18,9 @@ export default function Dashboard() {
         <div>
           <h1 className="text-xl font-bold text-white mb-1">Network Overview</h1>
           <p className="text-sm text-gray-400">
-            {metrics.is_simulated ? '🔵 Simulation Mode' : '🟢 Real Network Mode'} 
+            {metrics.is_simulated ? 'Simulation mode' : 'Real network mode'} 
             {' · '}
-            Profile: <span className="text-blue-400 capitalize">{metrics.network_status}</span>
+            Profile: <span className="text-steel-400 capitalize">{metrics.network_status}</span>
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -60,15 +60,15 @@ export default function Dashboard() {
           value={Math.round(metrics.jitter_ms)}
           unit="ms"
           icon={Radio}
-          color="text-purple-400 bg-purple-500/10 border-purple-500/20"
+          color="text-brass-400 bg-brass-500/10 border-brass-500/20"
         />
       </div>
 
       {/* Scores row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-gray-900 rounded-lg border border-gray-800 p-4 flex items-center gap-4">
-          <div className="bg-blue-500/10 p-3 rounded-full">
-            <Cpu className="w-6 h-6 text-blue-400" />
+          <div className="bg-steel-500/10 p-3 rounded-full">
+            <Cpu className="w-6 h-6 text-steel-400" />
           </div>
           <div>
             <p className="text-xs text-gray-400 uppercase tracking-wide">Network Health Score</p>
@@ -84,8 +84,8 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="bg-gray-900 rounded-lg border border-gray-800 p-4 flex items-center gap-4">
-          <div className="bg-cyan-500/10 p-3 rounded-full">
-            <Activity className="w-6 h-6 text-cyan-400" />
+          <div className="bg-steel-500/10 p-3 rounded-full">
+            <Activity className="w-6 h-6 text-steel-400" />
           </div>
           <div>
             <p className="text-xs text-gray-400 uppercase tracking-wide">Quality Stability Score</p>
@@ -94,7 +94,7 @@ export default function Dashboard() {
           <div className="flex-1">
             <div className="bg-gray-800 rounded-full h-2">
               <div
-                className={`h-2 rounded-full transition-all ${scores.quality_stability > 60 ? 'bg-cyan-500' : scores.quality_stability > 30 ? 'bg-yellow-500' : 'bg-red-500'}`}
+                className={`h-2 rounded-full transition-all ${scores.quality_stability > 60 ? 'bg-steel-500' : scores.quality_stability > 30 ? 'bg-yellow-500' : 'bg-red-500'}`}
                 style={{ width: `${scores.quality_stability}%` }}
               />
             </div>
@@ -119,7 +119,7 @@ export default function Dashboard() {
           <RealtimeChart
             data={metricsHistory}
             dataKey="bandwidth"
-            color="#22c55e"
+            color="#5fd47a"
             yAxisLabel="Mbps"
             height={220}
           />
@@ -135,7 +135,7 @@ export default function Dashboard() {
           <RealtimeChart
             data={metricsHistory}
             dataKey="latency"
-            color="#f59e0b"
+            color="#e0a93b"
             yAxisLabel="ms"
             height={200}
           />

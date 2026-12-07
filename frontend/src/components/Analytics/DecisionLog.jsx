@@ -1,3 +1,4 @@
+import { plainText } from '../../utils/formatters';
 import { useEffect, useRef } from 'react';
 import { getQualityColor } from '../../utils/formatters';
 
@@ -71,8 +72,8 @@ export function DecisionLog({ decisions = [], compact = false }) {
                     {Number(d.buffer_seconds).toFixed(1)}s
                   </td>
                   {!compact && (
-                    <td className="px-3 py-2 text-gray-400 hidden sm:table-cell truncate max-w-[200px]" title={d.reason}>
-                      {d.reason}
+                    <td className="px-3 py-2 text-gray-400 hidden sm:table-cell truncate max-w-[200px]" title={plainText(d.reason)}>
+                      {plainText(d.reason)}
                     </td>
                   )}
                 </tr>

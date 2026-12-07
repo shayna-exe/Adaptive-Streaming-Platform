@@ -45,7 +45,7 @@ export default function Experiments() {
       <Card title="Experiment History">
         {results.length === 0 ? (
           <div className="text-center py-10 space-y-2">
-            <div className="text-4xl">🧪</div>
+            
             <p className="text-white font-medium">No experiments yet</p>
             <p className="text-sm text-gray-400">Run an experiment above to see results here.</p>
           </div>
@@ -63,7 +63,7 @@ export default function Experiments() {
                     </div>
                     <div>
                       <h4 className="text-white font-bold text-sm">
-                        {res.scenario?.replace(/_/g, ' ').toUpperCase()} — {res.mode?.toUpperCase()}
+                        {res.scenario?.replace(/_/g, ' ').toUpperCase()} | {res.mode?.toUpperCase()}
                         {res.mode === 'fixed' && res.fixed_quality ? ` (${res.fixed_quality})` : ''}
                       </h4>
                       <div className="flex flex-wrap gap-4 text-xs text-gray-400 mt-1">

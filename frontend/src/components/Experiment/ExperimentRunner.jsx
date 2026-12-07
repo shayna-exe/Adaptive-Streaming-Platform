@@ -81,7 +81,7 @@ export function ExperimentRunner({ onComplete }) {
                 <button
                   key={d} onClick={() => setConfig({...config, duration: d})}
                   disabled={status === 'running'}
-                  className={`flex-1 py-2 text-sm rounded border ${config.duration === d ? 'bg-blue-600 text-white border-blue-500' : 'bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700'}`}
+                  className={`flex-1 py-2 text-sm rounded border ${config.duration === d ? 'bg-steel-600 text-white border-steel-500' : 'bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700'}`}
                 >
                   {d}s
                 </button>
@@ -95,7 +95,7 @@ export function ExperimentRunner({ onComplete }) {
               value={config.scenario} 
               onChange={e => setConfig({...config, scenario: e.target.value})}
               disabled={status === 'running'}
-              className="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm text-white focus:outline-none focus:border-blue-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm text-white focus:outline-none focus:border-steel-500"
             >
               <option value="stable">Stable Network</option>
               <option value="gradual_degradation">Gradual Degradation</option>
@@ -120,7 +120,7 @@ export function ExperimentRunner({ onComplete }) {
               <button
                 onClick={() => setConfig({...config, mode: 'fixed'})}
                 disabled={status === 'running'}
-                className={`flex-1 py-2 text-sm rounded border ${config.mode === 'fixed' ? 'bg-purple-600 text-white border-purple-500' : 'bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700'}`}
+                className={`flex-1 py-2 text-sm rounded border ${config.mode === 'fixed' ? 'bg-brass-600 text-white border-brass-500' : 'bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700'}`}
               >
                 Fixed Quality
               </button>
@@ -134,7 +134,7 @@ export function ExperimentRunner({ onComplete }) {
                 value={config.fixedQuality} 
                 onChange={e => setConfig({...config, fixedQuality: e.target.value})}
                 disabled={status === 'running'}
-                className="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm text-white focus:outline-none focus:border-brass-500"
               >
                 {QUALITY_LEVELS.map(q => <option key={q} value={q}>{q}</option>)}
               </select>
@@ -147,14 +147,14 @@ export function ExperimentRunner({ onComplete }) {
         {status === 'idle' || status === 'completed' ? (
           <button 
             onClick={startExperiment}
-            className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3 bg-steel-600 hover:bg-steel-500 text-white font-bold rounded-lg flex items-center justify-center gap-2 transition-colors"
           >
             <Play size={20} /> START EXPERIMENT
           </button>
         ) : (
           <div className="space-y-4">
             <div className="flex justify-between items-center text-sm font-medium">
-              <span className="text-blue-400 flex items-center gap-2 animate-pulse">
+              <span className="text-steel-400 flex items-center gap-2 animate-pulse">
                 <Timer size={16} /> Experiment Running...
               </span>
               <span className="text-gray-400">{timeLeft}s remaining</span>
@@ -162,7 +162,7 @@ export function ExperimentRunner({ onComplete }) {
             
             <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-blue-500 transition-all duration-1000 ease-linear"
+                className="h-full bg-steel-500 transition-all duration-1000 ease-linear"
                 style={{ width: `${progress}%` }}
               />
             </div>

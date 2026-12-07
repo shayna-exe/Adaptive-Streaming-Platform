@@ -41,7 +41,7 @@ export default function NetworkMonitor() {
             value={Math.round(metrics.jitter_ms)}
             unit="ms"
             icon={Radio}
-            color="text-purple-400 bg-purple-500/10 border-purple-500/20"
+            color="text-brass-400 bg-brass-500/10 border-brass-500/20"
           />
         </div>
 
@@ -83,7 +83,7 @@ export default function NetworkMonitor() {
             </div>
             <div className="flex justify-between">
               <span className="text-gray-400">Mode</span>
-              <span className={`font-medium ${metrics.is_simulated ? 'text-blue-400' : 'text-green-400'}`}>
+              <span className={`font-medium ${metrics.is_simulated ? 'text-steel-400' : 'text-green-400'}`}>
                 {metrics.is_simulated ? 'Simulation' : 'Real Network'}
               </span>
             </div>

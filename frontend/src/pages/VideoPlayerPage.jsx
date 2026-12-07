@@ -1,16 +1,18 @@
 import { useMetrics } from '../hooks/useMetrics';
 import VideoPlayer from '../components/VideoPlayer/VideoPlayer';
+import AddVideo from '../components/AddVideo/AddVideo';
 import QualityIndicator from '../components/QualityIndicator/QualityIndicator';
 import BufferBar from '../components/BufferMonitor/BufferBar';
 import DecisionLog from '../components/Analytics/DecisionLog';
 import Card from '../components/common/Card';
-import NetworkControls from '../components/NetworkControls/NetworkControls';
+import { Repeat, Pin } from 'lucide-react';
 import { api } from '../services/api';
 import { useEffect, useState } from 'react';
 
 export default function VideoPlayerPage() {
-  const { streamStatus, bufferStatus, connected } = useMetrics();
+  const { streamStatus, bufferStatus } = useMetrics();
   const [decisions, setDecisions] = useState([]);
+  const [source, setSource] = useState(null);
 
   useEffect(() => {
     const fetchDecisions = async () => {
@@ -33,9 +35,9 @@ export default function VideoPlayerPage() {
   };
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
       {/* Main video area */}
-      <div className="xl:col-span-2 space-y-4">
+      <div className="space-y-4 xl:col-span-2">
         <VideoPlayer
           currentQuality={streamStatus.current_quality}
           isBuffering={bufferStatus.is_buffering}
@@ -43,42 +45,45 @@ export default function VideoPlayerPage() {
           mode={streamStatus.mode}
           onModeChange={handleModeChange}
           onQualityChange={handleQualityChange}
+          source={source}
+          onSourceReset={() => setSource(null)}
         />
+
+        <AddVideo source={source} onLoad={setSource} onReset={() => setSource(null)} />
 
         {/* Mode selector */}
         <Card title="Stream Mode">
           <div className="flex gap-3">
             <button
+              type="button"
               onClick={() => handleModeChange('adaptive')}
-              className={`flex-1 py-3 font-bold rounded text-sm transition-colors ${
-                streamStatus.mode === 'adaptive'
-                  ? 'bg-green-600 text-white'
-                  : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
+              className={`keycap flex flex-1 items-center justify-center gap-2 py-3 text-sm ${
+                streamStatus.mode === 'adaptive' ? 'keycap-active' : 'text-gray-300'
               }`}
             >
-              🔄 Adaptive Bitrate (ABR)
+              <Repeat size={16} aria-hidden="true" />
+              Adaptive bitrate (ABR)
             </button>
             <button
+              type="button"
               onClick={() => handleModeChange('fixed')}
-              className={`flex-1 py-3 font-bold rounded text-sm transition-colors ${
-                streamStatus.mode === 'fixed'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
+              className={`keycap flex flex-1 items-center justify-center gap-2 py-3 text-sm ${
+                streamStatus.mode === 'fixed' ? 'keycap-active' : 'text-gray-300'
               }`}
             >
-              📌 Fixed Quality
+              <Pin size={16} aria-hidden="true" />
+              Fixed quality
             </button>
           </div>
           {streamStatus.mode === 'fixed' && (
-            <div className="flex gap-2 mt-3">
-              {['360p', '480p', '720p', '1080p'].map(q => (
+            <div className="mt-3 flex gap-2">
+              {['360p', '480p', '720p', '1080p'].map((q) => (
                 <button
+                  type="button"
                   key={q}
                   onClick={() => handleQualityChange(q)}
-                  className={`flex-1 py-2 text-xs font-bold rounded border transition-colors ${
-                    streamStatus.current_quality === q
-                      ? 'bg-blue-500/20 border-blue-500 text-blue-400'
-                      : 'border-gray-700 text-gray-400 hover:bg-gray-800'
+                  className={`keycap flex-1 py-2 text-xs ${
+                    streamStatus.current_quality === q ? 'keycap-active' : 'text-gray-300'
                   }`}
                 >
                   {q}

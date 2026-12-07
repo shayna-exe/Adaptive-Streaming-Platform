@@ -82,7 +82,7 @@ export default function Comparison() {
           <button
             onClick={() => runQuickExperiment('fixed')}
             disabled={loading}
-            className="flex-1 min-w-[200px] py-3 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-bold rounded-lg flex justify-center items-center gap-2 transition-colors"
+            className="flex-1 min-w-[200px] py-3 bg-brass-600 hover:bg-brass-500 disabled:opacity-50 text-white font-bold rounded-lg flex justify-center items-center gap-2 transition-colors"
           >
             {loading && runningMode === 'fixed' ? (
               <><RefreshCw size={18} className="animate-spin" /> Running Fixed 1080p...</>
@@ -94,7 +94,7 @@ export default function Comparison() {
 
         {loading && (
           <div className="mt-4 bg-gray-800 rounded-lg p-3 text-sm text-gray-300 animate-pulse">
-            ⏳ Experiment in progress ({runningMode} mode)... This will take 60 seconds.
+            Experiment in progress ({runningMode} mode)... This will take 60 seconds.
           </div>
         )}
       </div>
@@ -105,7 +105,7 @@ export default function Comparison() {
       ) : (
         <Card>
           <div className="py-12 text-center space-y-3">
-            <div className="text-4xl">📊</div>
+            
             <p className="text-white font-medium">No comparison data yet</p>
             <p className="text-sm text-gray-400">
               Run both Adaptive and Fixed experiments above to generate comparison results.

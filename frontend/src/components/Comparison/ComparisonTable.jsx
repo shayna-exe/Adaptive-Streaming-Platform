@@ -48,17 +48,17 @@ export function ComparisonTable({ adaptiveResult, fixedResult }) {
   };
 
   return (
-    <Card title="Comparison Results — Adaptive vs Fixed">
+    <Card title="Comparison results: adaptive vs fixed">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-gray-700">
               <th className="px-4 py-3 text-gray-400 font-medium text-sm w-1/2">Metric</th>
               <th className="px-4 py-3 text-center text-green-400 font-bold border-b-2 border-green-500">
-                🔄 Adaptive (ABR)
+                Adaptive (ABR)
               </th>
-              <th className="px-4 py-3 text-center text-purple-400 font-bold border-b-2 border-purple-500">
-                📌 Fixed {fixedResult.fixed_quality || '1080p'}
+              <th className="px-4 py-3 text-center text-brass-400 font-bold border-b-2 border-brass-500">
+                Fixed {fixedResult.fixed_quality || '1080p'}
               </th>
             </tr>
           </thead>

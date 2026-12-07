@@ -7,10 +7,10 @@
  */
 export function QualityIndicator({ quality = '720p', mode = 'adaptive', bitrate = 0 }) {
   const qualityColors = {
-    '1080p': 'text-purple-400',
-    '720p':  'text-blue-400',
-    '480p':  'text-green-400',
-    '360p':  'text-yellow-400',
+    '1080p': 'text-green-300',
+    '720p': 'text-green-500',
+    '480p': 'text-brass-400',
+    '360p': 'text-red-400',
   };
 
   const colorClass = qualityColors[quality] || 'text-gray-400';
@@ -32,7 +32,7 @@ export function QualityIndicator({ quality = '720p', mode = 'adaptive', bitrate 
       <div className={`px-3 py-1 rounded text-xs font-bold border mt-1 ${
         mode === 'adaptive'
           ? 'bg-green-500/20 text-green-400 border-green-500/30'
-          : 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+          : 'bg-steel-500/20 text-steel-400 border-steel-500/30'
       }`}>
         {mode.toUpperCase()} MODE
       </div>

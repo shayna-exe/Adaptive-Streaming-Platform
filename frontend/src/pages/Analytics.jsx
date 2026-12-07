@@ -43,7 +43,7 @@ export default function Analytics() {
       {/* Header */}
       <div className="flex justify-between items-center bg-gray-900 p-4 rounded-lg border border-gray-800">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg"><BarChart2 size={24} /></div>
+          <div className="p-2 bg-steel-500/20 text-steel-400 rounded-lg"><BarChart2 size={24} /></div>
           <div>
             <h2 className="text-lg font-bold text-white">Advanced Analytics</h2>
             <p className="text-xs text-gray-400">Detailed view of stream decisions and network performance</p>
@@ -70,11 +70,11 @@ export default function Analytics() {
         </Card>
         <Card>
           <p className="text-gray-400 text-sm font-medium mb-1">Quality Stability Score</p>
-          <p className="text-4xl font-black text-blue-400">
+          <p className="text-4xl font-black text-steel-400">
             {scores.quality_stability.toFixed(0)}<span className="text-lg text-gray-500 font-normal"> / 100</span>
           </p>
           <div className="mt-3 bg-gray-800 rounded-full h-2">
-            <div className="h-2 bg-blue-500 rounded-full" style={{ width: `${scores.quality_stability}%` }} />
+            <div className="h-2 bg-steel-500 rounded-full" style={{ width: `${scores.quality_stability}%` }} />
           </div>
         </Card>
       </div>

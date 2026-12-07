@@ -44,11 +44,11 @@ export function QualityTimeline({ data = [], height = 300 }) {
     <div className="w-full" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={chartData} margin={{ top: 20, right: 20, left: 10, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#2a2d2b" vertical={false} />
           <XAxis
             dataKey="time"
             tickFormatter={(val) => chartData[val]?.label || `${val}`}
-            stroke="#4b5563"
+            stroke="#6a6f6b"
             fontSize={10}
             interval="preserveStartEnd"
           />
@@ -56,7 +56,7 @@ export function QualityTimeline({ data = [], height = 300 }) {
             domain={[0.5, 4.5]}
             ticks={[1, 2, 3, 4]}
             tickFormatter={(val) => REVERSE_MAP[val] || val}
-            stroke="#4b5563"
+            stroke="#6a6f6b"
             fontSize={10}
             width={55}
           />
@@ -64,9 +64,9 @@ export function QualityTimeline({ data = [], height = 300 }) {
           <Line
             type="stepAfter"
             dataKey="qualityLevel"
-            stroke="#06b6d4"
+            stroke="#e8e4d8"
             strokeWidth={3}
-            dot={{ r: 4, fill: '#06b6d4', strokeWidth: 0 }}
+            dot={{ r: 4, fill: '#e8e4d8', strokeWidth: 0 }}
             activeDot={{ r: 6, fill: '#fff' }}
             isAnimationActive={false}
           />

@@ -13,17 +13,17 @@ export function MultiLineChart({ data = [], lines = [], title, height = 300 }) {
       {title && <p className="text-xs text-gray-400 mb-2 font-medium">{title}</p>}
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#2a2d2b" vertical={false} />
           <XAxis
             dataKey="time"
             tickFormatter={(val) => `${val}s`}
-            stroke="#4b5563"
+            stroke="#6a6f6b"
             fontSize={10}
             interval="preserveStartEnd"
           />
-          <YAxis stroke="#4b5563" fontSize={10} width={38} />
+          <YAxis stroke="#6a6f6b" fontSize={10} width={38} />
           <Tooltip
-            contentStyle={{ backgroundColor: '#111827', border: '1px solid #374151', borderRadius: '8px', color: '#f9fafb', fontSize: 12 }}
+            contentStyle={{ backgroundColor: '#1d1f1e', border: '1px solid #363a37', borderRadius: '8px', color: '#f1f2f1', fontSize: 12 }}
             labelFormatter={(val) => `t = ${val}s`}
           />
           <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />

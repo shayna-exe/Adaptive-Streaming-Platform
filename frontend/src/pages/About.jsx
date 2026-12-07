@@ -41,27 +41,6 @@ export default function About() {
           </ul>
         </Card>
       </div>
-
-      <Card title="Team Information" className="border-l-4 border-l-blue-500">
-        <div className="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <p className="text-gray-500 mb-1">Student Name</p>
-            <p className="font-bold text-white">[EDIT THIS]</p>
-          </div>
-          <div>
-            <p className="text-gray-500 mb-1">Register Number</p>
-            <p className="font-bold text-white">[EDIT THIS]</p>
-          </div>
-          <div>
-            <p className="text-gray-500 mb-1">Course</p>
-            <p className="font-bold text-white">B.E. Computer Science</p>
-          </div>
-          <div>
-            <p className="text-gray-500 mb-1">Department & College</p>
-            <p className="font-bold text-white">[EDIT THIS] - [EDIT THIS]</p>
-          </div>
-        </div>
-      </Card>
     </div>
   );
 }

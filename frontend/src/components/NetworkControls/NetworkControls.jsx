@@ -9,7 +9,7 @@ const profiles = [
   { id: 'moderate', label: 'MODERATE', color: 'bg-yellow-500' },
   { id: 'poor', label: 'POOR', color: 'bg-orange-500' },
   { id: 'very_poor', label: 'VERY POOR', color: 'bg-red-500' },
-  { id: 'random', label: 'RANDOM', color: 'bg-purple-500' }
+  { id: 'random', label: 'RANDOM', color: 'bg-brass-500' }
 ];
 
 export function NetworkControls() {
@@ -74,7 +74,7 @@ export function NetworkControls() {
             </h4>
             <button 
               onClick={applyCustom}
-              className={`text-xs px-3 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-medium ${isCustom ? 'ring-2 ring-blue-400 ring-offset-1 ring-offset-gray-900' : ''}`}
+              className={`text-xs px-3 py-1 rounded bg-steel-600 hover:bg-steel-500 text-white font-medium ${isCustom ? 'ring-2 ring-steel-400 ring-offset-1 ring-offset-gray-900' : ''}`}
             >
               Apply Custom
             </button>
@@ -97,7 +97,7 @@ export function NetworkControls() {
                   min={field.min} max={field.max} step={field.step} 
                   value={customParams[field.id]}
                   onChange={e => setCustomParams({...customParams, [field.id]: parseFloat(e.target.value)})}
-                  className="w-full accent-blue-500 bg-gray-800 h-1.5 rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-steel-500 bg-gray-800 h-1.5 rounded-lg appearance-none cursor-pointer"
                 />
               </div>
             ))}

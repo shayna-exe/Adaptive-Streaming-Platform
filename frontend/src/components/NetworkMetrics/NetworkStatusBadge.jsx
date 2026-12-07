@@ -9,7 +9,7 @@ export function NetworkStatusBadge({ status = 'GOOD', score = 100 }) {
         {status.toUpperCase()}
       </div>
       <div className="text-sm font-medium text-gray-400">
-        Health Score: <span className="text-white">{score}/100</span>
+        Health Score: <span className="text-white">{Math.round(Number(score))}/100</span>
       </div>
     </div>
   );

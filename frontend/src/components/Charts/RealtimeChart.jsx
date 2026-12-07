@@ -10,33 +10,33 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
  *   yAxisLabel - string label for y-axis
  *   height   - number, px height of chart
  */
-export function RealtimeChart({ data = [], dataKey, color = '#22c55e', title, yAxisLabel = '', height = 250 }) {
+export function RealtimeChart({ data = [], dataKey, color = '#5fd47a', title, yAxisLabel = '', height = 250 }) {
   return (
     <div className="w-full" style={{ height }}>
       {title && <p className="text-xs text-gray-400 mb-2 font-medium">{title}</p>}
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#2a2d2b" vertical={false} />
           <XAxis
             dataKey="time"
-            stroke="#4b5563"
+            stroke="#6a6f6b"
             fontSize={10}
             tickFormatter={(val) => `${val}s`}
             interval="preserveStartEnd"
           />
           <YAxis
-            stroke="#4b5563"
+            stroke="#6a6f6b"
             fontSize={10}
             tickFormatter={(val) => `${Number(val).toFixed(1)}`}
             width={40}
-            label={yAxisLabel ? { value: yAxisLabel, angle: -90, position: 'insideLeft', fill: '#6b7280', fontSize: 10 } : undefined}
+            label={yAxisLabel ? { value: yAxisLabel, angle: -90, position: 'insideLeft', fill: '#8b908c', fontSize: 10 } : undefined}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#111827',
-              border: '1px solid #374151',
+              backgroundColor: '#1d1f1e',
+              border: '1px solid #363a37',
               borderRadius: '8px',
-              color: '#f9fafb',
+              color: '#f1f2f1',
               fontSize: 12,
             }}
             itemStyle={{ color }}

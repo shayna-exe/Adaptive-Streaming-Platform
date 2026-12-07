@@ -20,7 +20,7 @@ export function MetricsCard({ title, value, unit, icon: Icon, color, trend }) {
       <div className="mt-4 flex items-center gap-1 text-xs font-medium">
         {trend === 'up' && <><ArrowUp size={14} className="text-red-400" /><span className="text-gray-500">Increasing</span></>}
         {trend === 'down' && <><ArrowDown size={14} className="text-green-400" /><span className="text-gray-500">Decreasing</span></>}
-        {trend === 'stable' && <><Minus size={14} className="text-blue-400" /><span className="text-gray-500">Stable</span></>}
+        {trend === 'stable' && <><Minus size={14} className="text-steel-400" /><span className="text-gray-500">Stable</span></>}
       </div>
     </Card>
   );
